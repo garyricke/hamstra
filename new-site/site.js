@@ -112,19 +112,19 @@ function initFinder(){
       label=n+' '+(color?color+' ':'')+'roof'+(n===1?'':'s')+' in '+sel.t;
       sub=color?'Tap a photo to open it':sel.s+' photographed · tap a photo';
       list=sel.ph;
-      more.href='/project-map/?town='+encodeURIComponent(sel.t)+(color?'&color='+encodeURIComponent(color):'');
+      more.href='/new-site/our-work/?town='+encodeURIComponent(sel.t)+(color?'&color='+encodeURIComponent(color):'');
     } else {
       var n2=TOWNS.reduce(function(a,t){return a+count(t)},0), tw=TOWNS.filter(function(t){return count(t)}).length;
       label=n2+' '+(color?color+' ':'')+'roofs · '+tw+' towns';
       sub='Pick a town to see its roofs';
       list=[]; TOWNS.slice(0,12).forEach(function(t){ list=list.concat(t.ph.slice(0,3)); });
-      more.href='/project-map/'+(color?'?color='+encodeURIComponent(color):'');
+      more.href='/new-site/our-work/'+(color?'?color='+encodeURIComponent(color):'');
     }
     if(color) list=list.filter(function(p){return p.c.indexOf(color)>=0});
     res.innerHTML='<b>'+label+'</b><span>'+sub+'</span>';
     strip.innerHTML=list.length?list.slice(0,5).map(function(p){
       var t=sel?sel.t:'';
-      return '<a href="/project-map/?p='+p.p+(t?'&town='+encodeURIComponent(t):'')+'" style="background-image:url(\''+CDN+'f_auto,q_auto,w_220,h_220,c_fill/'+p.i+'\')" aria-label="View project photo'+(p.c.length?' ('+p.c.join(', ')+')':'')+'"></a>';
+      return '<a href="/new-site/our-work/?p='+p.p+(t?'&town='+encodeURIComponent(t):'')+'" style="background-image:url(\''+CDN+'f_auto,q_auto,w_220,h_220,c_fill/'+p.i+'\')" aria-label="View project photo'+(p.c.length?' ('+p.c.join(', ')+')':'')+'"></a>';
     }).join(''):'<div class="empty">No photographed '+(color?color+' ':'')+'roofs here yet. Try another color or town.</div>';
   }
   function pick(t){ sel=t; if(q) q.value=t.t; map.flyTo([t.lat,t.lng],12,{duration:.8}); draw(); }
