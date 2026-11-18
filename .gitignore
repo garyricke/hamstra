@@ -13,3 +13,9 @@ landing-pages/video/hero-poster.jpg
 
 # Secrets — never commit
 .env
+
+# Production builds (plan/new-site-build/build_prod.py); deployed with the Netlify CLI, never served from this repo
+dist/
+
+# Netlify CLI local state
+.netlify/

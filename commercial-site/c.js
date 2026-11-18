@@ -21,7 +21,7 @@
     var t=e.target.closest('[data-vimeo]'); if(!t||!d) return;
     e.preventDefault();
     var fr=d.querySelector('.fr'); fr.className='fr'+(t.dataset.tall?' tall':'');
-    fr.innerHTML='<iframe src="https://player.vimeo.com/video/'+t.dataset.vimeo+'?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="'+(t.dataset.title||'Video')+'"></iframe>';
+    fr.innerHTML='<iframe src="https://player.vimeo.com/video/'+t.dataset.vimeo+'?autoplay=1&title=0&byline=0&portrait=0&dnt=1&texttrack=false" allow="autoplay; fullscreen; picture-in-picture" title="'+(t.dataset.title||'Video')+'"></iframe>';
     d.showModal();
   });
   if(d){
